@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-moonlight font-body text-midnight antialiased dark:bg-cosmic dark:text-moonlight;
+  }
+  ::selection {
+    @apply bg-astral/30;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-astral-bright ring-offset-2 ring-offset-moonlight dark:ring-offset-cosmic;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card — adapts to both themes */
+  .glass {
+    @apply border border-midnight/10 bg-white/60 backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-astral px-6 py-3 text-sm font-semibold text-white transition hover:bg-astral-bright focus-visible:ring-2 disabled:opacity-50;
+  }
+  .input-cosmic {
+    @apply w-full rounded-xl border border-midnight/15 bg-white/70 px-4 py-3 text-sm outline-none transition placeholder:text-midnight/40 focus:border-astral dark:border-white/15 dark:bg-cosmic-deep dark:placeholder:text-moonlight/30;
+  }
+  .gold-text {
+    background: linear-gradient(120deg, #e5b85c, #f2d89b, #e5b85c);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Rendered Markdown (blog articles from the admin panel) */
+.prose-cosmic {
+  @apply leading-relaxed text-midnight/85 dark:text-moonlight/85;
+}
+.prose-cosmic h2 {
+  @apply mb-3 mt-8 font-display text-2xl font-bold;
+}
+.prose-cosmic h3 {
+  @apply mb-2 mt-6 font-display text-xl font-semibold;
+}
+.prose-cosmic p {
+  @apply my-4;
+}
+.prose-cosmic a {
+  @apply text-astral-bright underline decoration-astral/40 hover:decoration-astral-bright;
+}
+.prose-cosmic ul,
+.prose-cosmic ol {
+  @apply my-4 space-y-1 pl-6;
+}
+.prose-cosmic ul { @apply list-disc; }
+.prose-cosmic ol { @apply list-decimal; }
+.prose-cosmic blockquote {
+  @apply my-5 border-l-2 border-stardust/60 pl-4 italic text-midnight/70 dark:text-moonlight/70;
+}
+.prose-cosmic code {
+  @apply rounded bg-astral/10 px-1.5 py-0.5 text-sm;
+}
+.prose-cosmic img {
+  @apply my-5 rounded-xl;
+}
+.prose-cosmic hr {
+  @apply my-8 border-white/10;
+}
+
+.prose-cosmic table {
+  @apply my-6 w-full border-collapse text-sm;
+}
+.prose-cosmic th {
+  @apply border-b border-astral/30 px-3 py-2 text-left font-display text-xs uppercase tracking-widest text-stardust;
+}
+.prose-cosmic td {
+  @apply border-b border-white/10 px-3 py-2.5;
+}
+.prose-cosmic strong {
+  @apply font-semibold;
+}
