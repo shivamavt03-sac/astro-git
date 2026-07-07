@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} — The Cosmos, Decoded`, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  openGraph: { siteName: SITE.name, type: 'website' }
+  openGraph: { siteName: SITE.name, type: 'website' },
+  verification: { google: 'CkV2YbcVtm8B_dIRyzspHA60n4cYY_d-wLxTORe4NHQ' }
 };
 
 /** Applies saved theme before paint to avoid a flash of the wrong mode. */
