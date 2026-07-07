@@ -9,12 +9,15 @@ export const SITE = {
 };
 
 /** Build consistent Metadata for any page. */
-export function buildMetadata(opts: { title: string; description: string; path: string }): Metadata {
+export function buildMetadata(opts: { title: string; description: string; path: string; languages?: Record<string, string> }): Metadata {
   const url = `${SITE.url}${opts.path}`;
+  const languages = opts.languages
+    ? Object.fromEntries(Object.entries(opts.languages).map(([lang, p]) => [lang, `${SITE.url}${p}`]))
+    : undefined;
   return {
     title: `${opts.title} | ${SITE.name}`,
     description: opts.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     openGraph: {
       title: opts.title,
       description: opts.description,

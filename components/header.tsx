@@ -2,19 +2,28 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
+import { LanguageSwitcher } from './language-switcher';
 
 const NAV = [
   { href: '/horoscope/daily', label: 'Horoscopes' },
-  { href: '/zodiac', label: 'Zodiac Signs' },
+  { href: '/panchang', label: 'Panchang' },
+  { href: '/tools/kundli-matching', label: 'Matching' },
+  { href: '/zodiac', label: 'Zodiac' },
+  { href: '/nakshatra', label: 'Nakshatras' },
   { href: '/tools', label: 'Tools' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/about', label: 'About' }
+  { href: '/blog', label: 'Blog' }
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => {
+    const root = '/' + href.split('/')[1];
+    return pathname === href || pathname.startsWith(root + '/') || pathname === root;
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-moonlight/70 backdrop-blur-xl dark:bg-cosmic/70">
@@ -31,15 +40,22 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-midnight/80 transition hover:text-astral dark:text-moonlight/80 dark:hover:text-stardust"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              className={
+                isActive(item.href)
+                  ? 'text-sm font-semibold text-astral-bright transition'
+                  : 'text-sm text-midnight/80 transition hover:text-astral dark:text-moonlight/80 dark:hover:text-stardust'
+              }
             >
               {item.label}
             </Link>
           ))}
+          <LanguageSwitcher />
           <ThemeToggle />
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
+          <LanguageSwitcher />
           <ThemeToggle />
           <button
             aria-label={open ? 'Close menu' : 'Open menu'}

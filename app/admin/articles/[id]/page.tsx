@@ -14,8 +14,11 @@ export default async function EditArticlePage({ params }: { params: { id: string
 
   return (
     <div>
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl font-bold">Edit article</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="font-display text-3xl font-bold tracking-tight">Edit article</h1>
+          <p className="mt-1 truncate text-sm text-midnight/60 dark:text-moonlight/50">/blog/{article.slug}</p>
+        </div>
         <DeleteArticleButton id={article.id} />
       </div>
       <div className="mt-6">
@@ -30,6 +33,8 @@ export default async function EditArticlePage({ params }: { params: { id: string
             status: article.status,
             seoTitle: article.seoTitle ?? '',
             seoDescription: article.seoDescription ?? '',
+            heroImageUrl: article.heroImageUrl ?? '',
+            canonicalUrl: article.canonicalUrl ?? '',
             faqs: article.faqs.map((f) => ({ q: f.question, a: f.answer }))
           }}
         />

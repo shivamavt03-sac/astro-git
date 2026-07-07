@@ -21,6 +21,16 @@ const COLUMNS = [
     ]
   },
   {
+    title: 'Vedic',
+    links: [
+      { href: '/panchang', label: 'Today\u2019s Panchang' },
+      { href: '/tools/kundli-matching', label: 'Kundli Matching' },
+      { href: '/nakshatra', label: '27 Nakshatras' },
+      { href: '/tools/birth-chart', label: 'Vedic Birth Chart' },
+      { href: '/horoscope/yearly', label: 'Yearly Horoscope' }
+    ]
+  },
+  {
     title: 'Guides',
     links: [
       { href: '/blog/angel-number-1111-meaning', label: '1111 Angel Number' },
@@ -45,7 +55,7 @@ const COLUMNS = [
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-moonlight dark:bg-cosmic-deep">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-6">
         <div>
           <p className="font-display text-lg font-bold">
             Astro <span className="text-astral-bright">Git</span>

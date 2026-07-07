@@ -12,6 +12,7 @@ import { db, isDbConfigured } from './db';
 
 export type PublicArticle = {
   relatedTools?: { href: string; label: string }[];
+  heroImage?: string | null;
   slug: string;
   title: string;
   excerpt: string;
@@ -56,6 +57,7 @@ async function dbArticles(): Promise<PublicArticle[]> {
       readingTime: r.readingTime,
       publishedAt: (r.publishedAt ?? r.createdAt).toISOString().slice(0, 10),
       html: renderMarkdown(r.body),
+      heroImage: r.heroImageUrl,
       faqs: r.faqs.map((f) => ({ q: f.question, a: f.answer }))
     }));
   } catch {

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ChevronRight, Clock } from 'lucide-react';
 import { JsonLd } from '@/components/json-ld';
+import { ArticleHero } from '@/components/article-hero';
 import { buildMetadata, schema } from '@/lib/seo';
 import { ARTICLES } from '@/lib/articles';
 import { getPublicArticle, getPublishedArticles } from '@/lib/content';
@@ -51,6 +52,10 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         <Clock size={14} aria-hidden /> {article.readingTime} min read · Published{' '}
         {new Date(article.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
       </p>
+
+      <div className="mt-8">
+        <ArticleHero slug={article.slug} category={article.category} coverImage={article.heroImage} title={article.title} />
+      </div>
 
       <div className="prose-cosmic mt-8" dangerouslySetInnerHTML={{ __html: article.html }} />
 

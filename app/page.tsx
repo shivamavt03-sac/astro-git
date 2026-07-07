@@ -5,6 +5,7 @@ import { ArticleCard } from '@/components/article-card';
 import { ZODIAC_SIGNS } from '@/lib/zodiac';
 import { ARTICLES } from '@/lib/articles';
 import { moonPhaseFor } from '@/lib/moon';
+import { computePanchang } from '@/lib/panchang';
 import { JsonLd } from '@/components/json-ld';
 import { schema } from '@/lib/seo';
 
@@ -24,6 +25,14 @@ const HOME_FAQS = [
   {
     q: 'Where should a complete beginner start?',
     a: 'Generate your free birth chart to learn your Sun, Moon, and rising signs, then read the guide to understanding your birth chart. Those two steps put you ahead of most horoscope readers.'
+  },
+  {
+    q: 'Does Astro Git have a daily panchang and kundli matching?',
+    a: 'Yes. The panchang page computes today\u2019s tithi, nakshatra, yoga, karana, Rahu Kalam, and Abhijit Muhurat from real planetary positions, refreshed hourly. The kundli matching tool runs the full 36-point Ashtakoota Guna Milan with dosha checks, free.'
+  },
+  {
+    q: 'What is my nakshatra and how do I find it?',
+    a: 'Your nakshatra is the lunar mansion the Moon occupied at your birth, one of 27. Enter your birth details in the free birth chart calculator with the Vedic (sidereal) setting, or browse all 27 in the nakshatra library to read the full profiles.'
   },
   {
     q: 'Is astrology scientifically proven?',
@@ -49,8 +58,21 @@ const FEATURED_TOOLS = [
   { href: '/tools/name-numerology', icon: Calculator, name: 'Name Numerology', desc: 'The destiny number hidden in your name.' }
 ];
 
+import { languagesFor } from '@/lib/i18n';
+
+export const metadata = {
+  alternates: {
+    languages: Object.fromEntries(
+      Object.entries(languagesFor('')).map(([lang, p]) => [lang, `https://astrogit.com${p === '/' ? '' : p}`])
+    )
+  }
+};
+
+export const revalidate = 3600;
+
 export default function HomePage() {
   const moon = moonPhaseFor(new Date());
+  const panchang = computePanchang();
 
   return (
     <>
@@ -85,6 +107,76 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+      {/* Today at a glance */}
+      <section aria-label="Today at a glance" className="border-y border-white/10 bg-white/40 dark:bg-cosmic-deep/60">
+        <div className="mx-auto grid max-w-6xl gap-px overflow-hidden px-6 py-5 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { k: 'Tithi today', v: `${panchang.tithi.paksha} ${panchang.tithi.name}`, href: '/panchang' },
+            { k: 'Nakshatra today', v: panchang.nakshatra.name, href: `/nakshatra/${panchang.nakshatra.slug}` },
+            { k: 'Rahu Kalam (Delhi)', v: panchang.rahuKalam, href: '/panchang' },
+            { k: 'Moon phase', v: moon.name, href: '/tools/moon-phase' }
+          ].map((item) => (
+            <Link key={item.k} href={item.href} className="group px-2 py-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stardust">{item.k}</p>
+              <p className="mt-0.5 font-display text-sm font-semibold group-hover:text-astral-bright sm:text-base">{item.v}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Choose your sign */}
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="font-display text-3xl font-bold">Choose your zodiac sign</h2>
+        <p className="mt-2 max-w-2xl text-midnight/70 dark:text-moonlight/60">
+          Full personality profiles, love and career readings, lucky numbers, and daily horoscopes
+          for all twelve signs.
+        </p>
+        <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          {ZODIAC_SIGNS.map((z) => (
+            <Link key={z.slug} href={`/zodiac/${z.slug}`} className="glass group rounded-2xl p-4 text-center transition hover:-translate-y-1 hover:border-astral/40">
+              <span aria-hidden className="block font-display text-3xl text-stardust transition group-hover:scale-110">{z.symbol}</span>
+              <span className="mt-2 block font-display text-sm font-semibold group-hover:text-astral-bright">{z.name}</span>
+              <span className="mt-0.5 block text-[10px] text-midnight/50 dark:text-moonlight/40">{z.dates}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Vedic astrology */}
+      <section className="border-y border-white/10 bg-white/40 py-16 dark:bg-cosmic-deep/60">
+        <div className="mx-auto max-w-6xl px-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-stardust">Vedic Astrology</p>
+          <h2 className="mt-2 font-display text-3xl font-bold">Panchang, kundli matching &amp; the 27 nakshatras</h2>
+          <p className="mt-2 max-w-2xl text-midnight/70 dark:text-moonlight/60">
+            The classical Indian system, computed from real planetary positions with the Lahiri
+            ayanamsa — not lookup tables.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <Link href="/panchang" className="glass group rounded-2xl p-6 transition hover:-translate-y-1 hover:border-astral/40">
+              <h3 className="font-display text-lg font-semibold group-hover:text-stardust">Today&apos;s Panchang</h3>
+              <p className="mt-2 text-sm text-midnight/70 dark:text-moonlight/60">
+                Tithi, vaara, nakshatra, yoga, and karana with sunrise, sunset, Rahu Kalam, and
+                Abhijit Muhurat — refreshed every hour.
+              </p>
+            </Link>
+            <Link href="/tools/kundli-matching" className="glass group rounded-2xl p-6 transition hover:-translate-y-1 hover:border-astral/40">
+              <h3 className="font-display text-lg font-semibold group-hover:text-stardust">Kundli Matching</h3>
+              <p className="mt-2 text-sm text-midnight/70 dark:text-moonlight/60">
+                The full 36-point Ashtakoota Guna Milan for marriage: all eight kootas scored with
+                Nadi and Bhakoot dosha checks, free and private.
+              </p>
+            </Link>
+            <Link href="/nakshatra" className="glass group rounded-2xl p-6 transition hover:-translate-y-1 hover:border-astral/40">
+              <h3 className="font-display text-lg font-semibold group-hover:text-stardust">The 27 Nakshatras</h3>
+              <p className="mt-2 text-sm text-midnight/70 dark:text-moonlight/60">
+                Every lunar mansion from Ashwini to Revati: deities, lords, ganas, yonis, and what
+                your birth star says about you.
+              </p>
+            </Link>
+          </div>
+        </div>
+      </section>
+
 
       {/* Tools */}
       <section className="mx-auto max-w-6xl px-6 py-20">

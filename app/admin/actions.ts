@@ -72,6 +72,8 @@ export async function saveArticle(formData: FormData) {
     ? String(formData.get('status'))
     : 'DRAFT') as 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
   const seoTitle = String(formData.get('seoTitle') ?? '').trim() || null;
+  const heroImageUrl = String(formData.get('heroImageUrl') ?? '').trim() || null;
+  const canonicalUrl = String(formData.get('canonicalUrl') ?? '').trim() || null;
   const seoDescription = String(formData.get('seoDescription') ?? '').trim() || null;
   const readingTime = Math.max(1, Math.round(body.split(/\s+/).length / 200));
 
@@ -88,7 +90,7 @@ export async function saveArticle(formData: FormData) {
   const { authorId, categoryId } = await ensureRelations(categoryName);
 
   const data = {
-    title, excerpt, body, status, seoTitle, seoDescription, readingTime, categoryId,
+    title, excerpt, body, status, seoTitle, seoDescription, heroImageUrl, canonicalUrl, readingTime, categoryId,
     publishedAt: status === 'PUBLISHED' ? new Date() : null
   };
 

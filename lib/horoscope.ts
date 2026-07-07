@@ -52,8 +52,8 @@ export function horoscopeFor(sign: ZodiacSign, period: string, date: Date) {
 
   const seed = hash(`${sign.slug}:${period}:${key}`);
   const theme = THEMES[seed % THEMES.length];
-  const opener = OPENERS[(seed >> 3) % OPENERS.length];
-  const advice = ADVICE[(seed >> 6) % ADVICE.length];
+  const opener = OPENERS[(seed >>> 3) % OPENERS.length];
+  const advice = ADVICE[(seed >>> 6) % ADVICE.length];
   const luckyNumber = (seed % 9) + 1;
 
   return {

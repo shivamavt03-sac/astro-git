@@ -26,10 +26,14 @@
     @apply border border-midnight/10 bg-white/60 backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-astral px-6 py-3 text-sm font-semibold text-white transition hover:bg-astral-bright focus-visible:ring-2 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-astral/25 transition hover:-translate-y-px hover:shadow-astral/40 focus-visible:ring-2 active:translate-y-0 disabled:opacity-50;
+    background-image: linear-gradient(135deg, #8b7cf5, #6d5ce8);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-midnight/15 bg-transparent px-5 py-2.5 text-sm font-medium transition hover:border-astral/50 hover:text-astral-bright dark:border-white/15;
   }
   .input-cosmic {
-    @apply w-full rounded-xl border border-midnight/15 bg-white/70 px-4 py-3 text-sm outline-none transition placeholder:text-midnight/40 focus:border-astral dark:border-white/15 dark:bg-cosmic-deep dark:placeholder:text-moonlight/30;
+    @apply w-full rounded-xl border border-midnight/15 bg-white/70 px-4 py-3 text-sm outline-none transition placeholder:text-midnight/40 focus:border-astral focus:ring-2 focus:ring-astral/20 dark:border-white/15 dark:bg-cosmic-deep dark:placeholder:text-moonlight/30;
   }
   .gold-text {
     background: linear-gradient(120deg, #e5b85c, #f2d89b, #e5b85c);

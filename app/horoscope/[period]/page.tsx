@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { JsonLd } from '@/components/json-ld';
 import { buildMetadata, schema } from '@/lib/seo';
+import { languagesFor } from '@/lib/i18n';
 import { ZODIAC_SIGNS } from '@/lib/zodiac';
 import { horoscopeFor, PERIODS, Period } from '@/lib/horoscope';
 
@@ -36,7 +37,8 @@ export function generateMetadata({ params }: { params: { period: string } }) {
   return buildMetadata({
     title,
     description: `Free ${p} horoscope readings for Aries through Pisces — love, career, and lucky numbers, updated regularly.`,
-    path: `/horoscope/${p}`
+    path: `/horoscope/${p}`,
+    languages: p === 'daily' ? languagesFor('rashifal') : undefined
   });
 }
 
