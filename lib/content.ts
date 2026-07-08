@@ -68,8 +68,15 @@ async function dbArticles(): Promise<PublicArticle[]> {
 
 export async function getPublishedArticles(): Promise<PublicArticle[]> {
   const fromDb = await dbArticles();
-  const dbSlugs = new Set(fromDb.map((a) => a.slug));
-  return [...fromDb, ...seedToPublic().filter((a) => !dbSlugs.has(a.slug))];
+  const seeds = seedToPublic();
+  const seedBySlug = new Map(seeds.map((a) => [a.slug, a]));
+  // DB wins by slug, but inherits the built-in article's related-tools links
+  const merged = fromDb.map((a) => {
+    const seed = seedBySlug.get(a.slug);
+    return seed ? { ...a, relatedTools: a.relatedTools ?? seed.relatedTools } : a;
+  });
+  const dbSlugs = new Set(merged.map((a) => a.slug));
+  return [...merged, ...seeds.filter((a) => !dbSlugs.has(a.slug))];
 }
 
 export async function getPublicArticle(slug: string): Promise<PublicArticle | undefined> {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FileCheck2, PenLine, MessageSquare, Users, ArrowUpRight, Rocket, ChevronRight } from 'lucide-react';
+import { FileCheck2, PenLine, MessageSquare, Users, ArrowUpRight, Rocket, ChevronRight , DownloadCloud } from 'lucide-react';
 import { db, isDbConfigured } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -13,6 +13,8 @@ const STATUS_PILL: Record<string, string> = {
 function formatDate(d: Date) {
   return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+import { importBuiltInArticles } from './actions';
 
 export default async function AdminDashboard() {
   let stats = { published: 0, drafts: 0, comments: 0, subscribers: 0 };
@@ -77,6 +79,22 @@ export default async function AdminDashboard() {
               </div>
             ))}
           </dl>
+
+          {stats.published < 10 && (
+            <form action={importBuiltInArticles} className="glass flex flex-col gap-4 rounded-2xl border-astral/40 p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-4">
+                <span className="rounded-xl bg-astral/15 p-3 text-astral-bright"><DownloadCloud size={22} aria-hidden /></span>
+                <div>
+                  <p className="font-display text-lg font-semibold">Import your 34 built-in articles</p>
+                  <p className="mt-1 max-w-xl text-sm text-midnight/60 dark:text-moonlight/60">
+                    The site ships with 34 SEO articles stored in code. One click moves them all into the database
+                    as Published so you can edit every one of them right here. Takes about 20 seconds — do not close the tab.
+                  </p>
+                </div>
+              </div>
+              <button type="submit" className="btn-primary shrink-0">Import all 34 now</button>
+            </form>
+          )}
 
           {stats.published === 0 && stats.drafts > 0 && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stardust/40 bg-stardust/10 p-5">

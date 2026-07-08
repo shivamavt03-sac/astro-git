@@ -26,6 +26,9 @@ const COLUMNS = [
       { href: '/panchang', label: 'Today\u2019s Panchang' },
       { href: '/tools/kundli-matching', label: 'Kundli Matching' },
       { href: '/nakshatra', label: '27 Nakshatras' },
+      { href: '/panchang/choghadiya', label: 'Choghadiya' },
+      { href: '/tools/mangal-dosha', label: 'Mangal Dosha Check' },
+      { href: '/tools/sade-sati', label: 'Sade Sati Calculator' },
       { href: '/tools/birth-chart', label: 'Vedic Birth Chart' },
       { href: '/horoscope/yearly', label: 'Yearly Horoscope' }
     ]

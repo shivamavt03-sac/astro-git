@@ -11,6 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/tools/birth-chart', '/tools/life-path', '/tools/name-numerology', '/tools/chinese-zodiac',
     '/tools/moon-phase', '/tools/love-compatibility', '/tools/angel-numbers',
     '/panchang', '/nakshatra', '/tools/kundli-matching',
+    '/panchang/choghadiya', '/panchang/rahu-kaal', '/panchang/grah-gochar',
+    '/tools/nakshatra-calculator', '/tools/mangal-dosha', '/tools/kaal-sarp-dosha', '/tools/sade-sati',
     ...['hi', 'ta', 'te', 'kn', 'ml', 'bn'].flatMap((l) => [`/${l}`, `/${l}/panchang`, `/${l}/rashifal`, `/${l}/kundli-milan`])
   ].map((path) => ({ url: `${SITE.url}${path}`, changeFrequency: 'weekly' as const }));
 

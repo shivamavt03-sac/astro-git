@@ -56,7 +56,7 @@ export type Panchang = {
 };
 
 /** NOAA-style sunrise/sunset approximation (accurate to a minute or two). */
-function sunTimes(date: Date, lat: number, lon: number, tzOffsetHours: number) {
+export function sunTimes(date: Date, lat: number, lon: number, tzOffsetHours: number) {
   const rad = Math.PI / 180;
   const dayOfYear = Math.floor(
     (Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) -

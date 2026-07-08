@@ -101,3 +101,106 @@
 .prose-cosmic strong {
   @apply font-semibold;
 }
+
+/* ============ Motion system ============ */
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 3D tilt cards */
+.tilt3d {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Orbital hero */
+.orbit-scene {
+  perspective: 1100px;
+  opacity: 0.9;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 45%, black 55%, transparent 100%);
+}
+.orbit-ring { transform-style: preserve-3d; }
+.orbit-spin {
+  animation: orbit-rotate var(--orbit-duration, 60s) linear infinite;
+  animation-direction: var(--orbit-direction, normal);
+  transform-style: preserve-3d;
+}
+.orbit-glyph {
+  font-size: 1.05rem;
+  text-shadow: 0 0 12px rgba(229, 184, 92, 0.6);
+  animation: orbit-rotate var(--orbit-duration, 60s) linear infinite reverse;
+  animation-direction: var(--orbit-direction, normal);
+}
+@keyframes orbit-rotate {
+  from { transform: rotateZ(0deg); }
+  to { transform: rotateZ(360deg); }
+}
+.glow-core {
+  background: radial-gradient(circle, rgba(229,184,92,0.35) 0%, rgba(124,108,240,0.28) 40%, transparent 70%);
+  animation: glow-pulse 5s ease-in-out infinite;
+  filter: blur(2px);
+}
+@keyframes glow-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; }
+  50% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+}
+
+/* Floating accents */
+.float-slow { animation: float-y 7s ease-in-out infinite; }
+.float-slower { animation: float-y 10s ease-in-out infinite; animation-delay: -3s; }
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* Aurora drift on hero background */
+.bg-aurora-live {
+  background-size: 200% 200%;
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+@keyframes aurora-drift {
+  0%, 100% { background-position: 20% 30%; }
+  50% { background-position: 80% 70%; }
+}
+
+/* Header glass on scroll */
+.header-scrolled {
+  backdrop-filter: blur(14px);
+  background: rgba(7, 8, 15, 0.72) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  border-bottom-color: rgba(124, 108, 240, 0.25) !important;
+}
+html:not(.dark) .header-scrolled {
+  background: rgba(255, 255, 255, 0.78) !important;
+  box-shadow: 0 8px 32px rgba(29, 22, 80, 0.08);
+}
+
+/* Gradient shimmer for hero accent word */
+.shimmer-gold {
+  background: linear-gradient(110deg, #E5B85C 20%, #fff3d6 40%, #E5B85C 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-slide 5s ease-in-out infinite;
+}
+@keyframes shimmer-slide {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .orbit-spin, .orbit-glyph, .glow-core, .float-slow, .float-slower, .bg-aurora-live, .shimmer-gold { animation: none !important; }
+}

@@ -126,3 +126,8 @@ model Redirect {
   permanent Boolean  @default(true)
   createdAt DateTime @default(now())
 }
+
+model SiteSetting {
+  key   String @id
+  value String
+}

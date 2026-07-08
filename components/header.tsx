@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
@@ -19,6 +19,13 @@ const NAV = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const pathname = usePathname();
   const isActive = (href: string) => {
     const root = '/' + href.split('/')[1];
@@ -26,7 +33,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-moonlight/70 backdrop-blur-xl dark:bg-cosmic/70">
+    <header className={`sticky top-0 z-50 border-b border-white/10 bg-moonlight/70 backdrop-blur-xl dark:bg-cosmic/70 transition-all duration-300 ${scrolled ? 'header-scrolled' : ''}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
           <Sparkles size={20} className="text-stardust" aria-hidden />

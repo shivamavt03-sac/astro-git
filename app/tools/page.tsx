@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/json-ld';
 export const metadata = buildMetadata({
   title: 'Free Astrology Calculators & Tools: Birth Chart, Kundli Matching, Numerology',
   description:
-    'Eight free astrology calculators built on a real astronomical ephemeris: Vedic and Western birth chart, kundli matching by Guna Milan, moon phase, life path number, name numerology, love compatibility, Chinese zodiac, and angel numbers. Instant, private, no signup.',
+    'Twelve free astrology calculators built on a real astronomical ephemeris: Vedic and Western birth chart, kundli matching by Guna Milan, moon phase, life path number, name numerology, love compatibility, Chinese zodiac, and angel numbers. Instant, private, no signup.',
   path: '/tools'
 });
 
@@ -19,6 +19,26 @@ const CATEGORIES = [
         href: '/tools/kundli-matching', icon: Users, name: 'Kundli Matching (Guna Milan)',
         desc: 'The complete 36-point Ashtakoota horoscope matching for marriage.',
         features: ['All 8 kootas scored individually', 'Nadi and Bhakoot dosha detection', 'Real Moon positions, not tables']
+      },
+      {
+        href: '/tools/nakshatra-calculator', icon: Star, name: 'Nakshatra Calculator',
+        desc: 'Find your janma nakshatra, pada, and Moon rasi from birth details.',
+        features: ['All 27 birth stars identified', 'Moon and Sun nakshatra', 'Links to full star profiles']
+      },
+      {
+        href: '/tools/mangal-dosha', icon: Zap, name: 'Mangal Dosha Calculator',
+        desc: 'The free Manglik check from both Lagna and Moon.',
+        features: ['Houses 1, 2, 4, 7, 8, 12 checked', 'Classical cancellations flagged', 'Full, partial, or clear verdict']
+      },
+      {
+        href: '/tools/kaal-sarp-dosha', icon: ShieldCheck, name: 'Kaal Sarp Dosha Calculator',
+        desc: 'Rahu-Ketu axis analysis with exact type identification.',
+        features: ['All 12 types (Anant to Sheshnag)', 'Partial yoga detection', 'Real mean-node Rahu positions']
+      },
+      {
+        href: '/tools/sade-sati', icon: Globe, name: 'Shani Sade Sati Calculator',
+        desc: 'Current phase plus your full 1995-2040 timeline.',
+        features: ['Rising, peak, setting phases', 'Dhaiya (small panoti) detection', 'Real Saturn transit scan']
       },
       {
         href: '/tools/birth-chart', icon: Orbit, name: 'Birth Chart Calculator',
@@ -78,7 +98,7 @@ const CATEGORIES = [
 ];
 
 const STATS = [
-  { icon: Zap, k: '8', v: 'free calculators' },
+  { icon: Zap, k: '12', v: 'free calculators' },
   { icon: Globe, k: '2', v: 'zodiac systems (tropical + sidereal)' },
   { icon: ShieldCheck, k: '100%', v: 'in-browser, nothing stored' },
   { icon: Star, k: '36', v: 'gunas scored in kundli matching' }
@@ -110,7 +130,7 @@ export default function ToolsPage() {
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-stardust">Free · Instant · Private</p>
       <h1 className="mt-2 font-display text-3xl font-bold sm:text-4xl">Astrology Calculators &amp; Tools</h1>
       <p className="mt-3 max-w-2xl text-midnight/70 dark:text-moonlight/70">
-        Eight calculators built on a real astronomical ephemeris, covering the Western, Vedic,
+        Twelve calculators built on a real astronomical ephemeris, covering the Western, Vedic,
         Chinese, and numerological systems. Everything runs in your browser: your birth data never
         leaves your device.
       </p>

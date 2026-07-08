@@ -124,3 +124,43 @@ export async function deleteArticle(formData: FormData) {
   }
   redirect('/admin/articles');
 }
+
+
+/* ---------------- One-click article import ---------------- */
+
+import articlesData from '@/scripts/articles-data.json';
+
+/**
+ * Imports the 34 built-in articles into the database as PUBLISHED so they
+ * become editable in this panel. Runs on the server where DATABASE_URL is
+ * already configured — no terminal needed. Upserts by slug (safe to re-run,
+ * but re-running overwrites admin edits to these slugs).
+ */
+export async function importBuiltInArticles() {
+  await requireSession();
+  for (const a of articlesData as any[]) {
+    const { authorId, categoryId } = await ensureRelations(a.category);
+    const data = {
+      title: a.title,
+      excerpt: a.excerpt,
+      body: a.body,
+      status: 'PUBLISHED' as const,
+      readingTime: a.readingTime ?? 6,
+      publishedAt: new Date(a.publishedAt + 'T09:00:00Z'),
+      categoryId
+    };
+    const article = await db().article.upsert({
+      where: { slug: a.slug },
+      update: data,
+      create: { slug: a.slug, authorId, ...data }
+    });
+    await db().faq.deleteMany({ where: { articleId: article.id } });
+    if (a.faqs?.length) {
+      await db().faq.createMany({
+        data: a.faqs.map((f: any) => ({ articleId: article.id, question: f.q, answer: f.a }))
+      });
+    }
+  }
+  revalidatePath('/admin');
+  revalidatePath('/blog');
+}

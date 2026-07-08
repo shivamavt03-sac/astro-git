@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, FileText, PenSquare, ExternalLink, Globe } from 'lucide-react';
+import { LayoutDashboard, FileText, PenSquare, Settings2, ExternalLink, Globe } from 'lucide-react';
 
 const GROUPS = [
   {
@@ -10,7 +10,8 @@ const GROUPS = [
     items: [
       { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
       { href: '/admin/articles', label: 'Articles', icon: FileText, exact: false },
-      { href: '/admin/articles/new', label: 'New article', icon: PenSquare, exact: true }
+      { href: '/admin/articles/new', label: 'New article', icon: PenSquare, exact: true },
+      { href: '/admin/settings', label: 'Site settings', icon: Settings2, exact: true }
     ]
   },
   {

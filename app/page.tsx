@@ -6,6 +6,11 @@ import { ZODIAC_SIGNS } from '@/lib/zodiac';
 import { ARTICLES } from '@/lib/articles';
 import { moonPhaseFor } from '@/lib/moon';
 import { computePanchang } from '@/lib/panchang';
+import { getSiteSettings } from '@/lib/settings';
+import { OrbitHero } from '@/components/orbit-hero';
+import { Reveal } from '@/components/reveal';
+import { TiltCard } from '@/components/tilt-card';
+import { AnimatedCounter } from '@/components/animated-counter';
 import { JsonLd } from '@/components/json-ld';
 import { schema } from '@/lib/seo';
 
@@ -70,35 +75,46 @@ export const metadata = {
 
 export const revalidate = 3600;
 
-export default function HomePage() {
+export default async function HomePage() {
   const moon = moonPhaseFor(new Date());
   const panchang = computePanchang();
+  const site = await getSiteSettings();
 
   return (
     <>
+      {site.announceOn === '1' && site.announceText && (
+        <div className="border-b border-stardust/20 bg-gradient-to-r from-astral/15 via-stardust/10 to-astral/15 px-4 py-2 text-center text-sm">
+          {site.announceHref ? (
+            <Link href={site.announceHref} className="font-medium text-stardust hover:underline">{site.announceText}</Link>
+          ) : (
+            <span className="font-medium">{site.announceText}</span>
+          )}
+        </div>
+      )}
+
       {/* Hero */}
-      <section className="relative overflow-hidden bg-aurora">
+      <section className="relative overflow-hidden bg-aurora bg-aurora-live">
         <Starfield />
+        <OrbitHero />
         <div className="relative mx-auto max-w-4xl px-6 py-24 text-center sm:py-32">
           <p className="animate-fade-up text-sm font-semibold uppercase tracking-[0.3em] text-stardust">
-            Astro Git
+            {site.heroEyebrow}
           </p>
           <h1 className="mt-4 animate-fade-up font-display text-4xl font-bold leading-tight sm:text-6xl [animation-delay:100ms]">
-            The cosmos, <span className="gold-text">decoded</span>.
+            {site.heroTitle} <span className="shimmer-gold">{site.heroAccent}</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl animate-fade-up text-lg text-midnight/70 dark:text-moonlight/70 [animation-delay:200ms]">
-            Horoscopes, birth charts, numerology, and moon wisdom — with interactive tools that
-            compute real answers, not vague fortune cookies.
+            {site.heroSub}
           </p>
           <div className="mt-10 flex animate-fade-up flex-wrap justify-center gap-4 [animation-delay:300ms]">
-            <Link href="/tools" className="btn-primary">
-              Explore the tools <ArrowRight size={16} aria-hidden />
+            <Link href={site.ctaPrimaryHref} className="btn-primary">
+              {site.ctaPrimaryLabel} <ArrowRight size={16} aria-hidden />
             </Link>
             <Link
-              href="/horoscope/daily"
+              href={site.ctaSecondaryHref}
               className="glass inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition hover:border-astral/50"
             >
-              Today&apos;s horoscope
+              {site.ctaSecondaryLabel}
             </Link>
           </div>
           <p className="mt-12 animate-fade-up text-sm text-midnight/60 dark:text-moonlight/50 [animation-delay:400ms]">
@@ -124,20 +140,41 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Animated stats */}
+      <section aria-label="Site stats" className="mx-auto max-w-6xl px-6 py-14">
+        <div className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
+          {[
+            { v: 12, suffix: '', label: 'free calculators' },
+            { v: 27, suffix: '', label: 'nakshatra profiles' },
+            { v: 34, suffix: '+', label: 'in-depth guides' },
+            { v: 7, suffix: '', label: 'languages' }
+          ].map((stat, si) => (
+            <Reveal key={stat.label} delay={si * 100}>
+              <p className="font-display text-4xl font-bold text-stardust sm:text-5xl">
+                <AnimatedCounter value={stat.v} suffix={stat.suffix} />
+              </p>
+              <p className="mt-1 text-sm text-midnight/60 dark:text-moonlight/50">{stat.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* Choose your sign */}
       <section className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="font-display text-3xl font-bold">Choose your zodiac sign</h2>
+        <Reveal><h2 className="font-display text-3xl font-bold">Choose your zodiac sign</h2></Reveal>
         <p className="mt-2 max-w-2xl text-midnight/70 dark:text-moonlight/60">
           Full personality profiles, love and career readings, lucky numbers, and daily horoscopes
           for all twelve signs.
         </p>
         <div className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-          {ZODIAC_SIGNS.map((z) => (
-            <Link key={z.slug} href={`/zodiac/${z.slug}`} className="glass group rounded-2xl p-4 text-center transition hover:-translate-y-1 hover:border-astral/40">
+          {ZODIAC_SIGNS.map((z, zi) => (
+            <Reveal key={z.slug} delay={zi * 45}>
+            <Link href={`/zodiac/${z.slug}`} className="glass group block rounded-2xl p-4 text-center transition hover:-translate-y-1 hover:border-astral/40 hover:shadow-lg hover:shadow-astral/20">
               <span aria-hidden className="block font-display text-3xl text-stardust transition group-hover:scale-110">{z.symbol}</span>
               <span className="mt-2 block font-display text-sm font-semibold group-hover:text-astral-bright">{z.name}</span>
               <span className="mt-0.5 block text-[10px] text-midnight/50 dark:text-moonlight/40">{z.dates}</span>
             </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -152,27 +189,27 @@ export default function HomePage() {
             ayanamsa — not lookup tables.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <Link href="/panchang" className="glass group rounded-2xl p-6 transition hover:-translate-y-1 hover:border-astral/40">
+            <Reveal delay={0}><TiltCard><Link href="/panchang" className="glass group block rounded-2xl p-6">
               <h3 className="font-display text-lg font-semibold group-hover:text-stardust">Today&apos;s Panchang</h3>
               <p className="mt-2 text-sm text-midnight/70 dark:text-moonlight/60">
                 Tithi, vaara, nakshatra, yoga, and karana with sunrise, sunset, Rahu Kalam, and
                 Abhijit Muhurat — refreshed every hour.
               </p>
-            </Link>
-            <Link href="/tools/kundli-matching" className="glass group rounded-2xl p-6 transition hover:-translate-y-1 hover:border-astral/40">
+            </Link></TiltCard></Reveal>
+            <Reveal delay={120}><TiltCard><Link href="/tools/kundli-matching" className="glass group block rounded-2xl p-6">
               <h3 className="font-display text-lg font-semibold group-hover:text-stardust">Kundli Matching</h3>
               <p className="mt-2 text-sm text-midnight/70 dark:text-moonlight/60">
                 The full 36-point Ashtakoota Guna Milan for marriage: all eight kootas scored with
                 Nadi and Bhakoot dosha checks, free and private.
               </p>
-            </Link>
-            <Link href="/nakshatra" className="glass group rounded-2xl p-6 transition hover:-translate-y-1 hover:border-astral/40">
+            </Link></TiltCard></Reveal>
+            <Reveal delay={240}><TiltCard><Link href="/nakshatra" className="glass group block rounded-2xl p-6">
               <h3 className="font-display text-lg font-semibold group-hover:text-stardust">The 27 Nakshatras</h3>
               <p className="mt-2 text-sm text-midnight/70 dark:text-moonlight/60">
                 Every lunar mansion from Ashwini to Revati: deities, lords, ganas, yonis, and what
                 your birth star says about you.
               </p>
-            </Link>
+            </Link></TiltCard></Reveal>
           </div>
         </div>
       </section>

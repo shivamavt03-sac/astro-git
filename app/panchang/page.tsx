@@ -146,6 +146,20 @@ export default function PanchangPage() {
         </div>
       </div>
 
+      {/* Sub-page strip */}
+      <div className="mt-8 grid gap-3 sm:grid-cols-3">
+        {[
+          { href: '/panchang/choghadiya', title: 'Choghadiya', desc: 'All 16 day & night muhurats' },
+          { href: '/panchang/rahu-kaal', title: 'Rahu Kaal', desc: 'Today + full weekly chart' },
+          { href: '/panchang/grah-gochar', title: 'Planetary Positions', desc: 'All 9 grahas live' }
+        ].map((s) => (
+          <Link key={s.href} href={s.href} className="glass group rounded-2xl p-4 transition hover:-translate-y-0.5 hover:border-astral/40">
+            <p className="font-display font-semibold group-hover:text-stardust">{s.title}</p>
+            <p className="mt-0.5 text-xs text-midnight/60 dark:text-moonlight/50">{s.desc}</p>
+          </Link>
+        ))}
+      </div>
+
       <h2 className="mt-10 font-display text-2xl font-bold">Inauspicious &amp; auspicious timings</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {[
